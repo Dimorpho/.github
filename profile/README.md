@@ -5,40 +5,41 @@
   </picture>
 </p>
 
-<p align="center">An open source panel for containerized servers, hosted by you.</p>
+<p align="center">An open source panel to manage servers and applications in Docker, hosted by you.</p>
 
 ## Status
 
-**Very early development. Nothing is usable yet.**
+**Early development.** No version is published yet, and nothing is ready for production. Each part is built and tested on its own; they do not work together yet.
 
-Everything described on this page is planned, not available.
+## Repositories
 
-## What it will do
+| Repository | Role | Today |
+| --- | --- | --- |
+| [`panel`](https://github.com/Dimorpho/panel) | The web interface and the API | Accounts, sign-in, machines with their ports, eggs, a live list of the servers, and extensions, with a provisional SDK, work. By the API, a server can be created, started, stopped, installed again and deleted on its machine. |
+| [`daemon`](https://github.com/Dimorpho/daemon) | `dimorphod`, the program installed on each machine to host the servers | Runs servers with limits, a live console, files and SFTP, tested with a simulated panel. Backups are planned. |
+| [`website`](https://github.com/Dimorpho/website) | The public site, the documentation and the community catalog | Pages, documentation, accounts and a signed catalog of eggs work. Extensions in the catalog are planned. |
 
-Dimorpho is a self-hosted panel for servers that run in containers: game servers, and any other type of server. The goal is to let you create, manage and monitor them from a web interface that runs on your own machines.
+The README of each repository lists exactly what works.
 
-### Planned features
+## Planned
 
-- **Server management:** create, manage and monitor any type of containerized server from the web interface.
-- **Pterodactyl egg support:** import eggs in the `PTDL_v2` JSON format, so existing server configurations can be reused.
-- **Add-on system:** install modules that add features to the panel and to the servers.
-- **Pterodactyl 2 add-on support:** install add-ons packaged as `.pteroext` files.
-- **Dimorpho extensions:** a native extension format designed to be simple to develop for, with official extensions planned for launch.
-- **Marketplace (later):** a place to find add-ons and eggs.
+This is what Dimorpho is being built to do:
 
-## Components
-
-| Repository | Role |
-| --- | --- |
-| `panel` | The web interface and the API |
-| `daemon` | The program installed on each machine to run the server containers (binary: `dimorphod`) |
-| `extensions` | The official extensions |
-| `eggs` | The official eggs (planned for later) |
-| `docs` | The documentation (planned for later) |
+- **Servers:** create them from an egg or a standard Docker image, then manage their console, files, databases, scheduled tasks and backups.
+- **Machines:** add as many as you need, each with one command, and move servers between them.
+- **People:** two-factor authentication, roles, shared access to a server and an activity log.
+- **Pterodactyl eggs:** `PTDL_v1` and `PTDL_v2` files work without modification.
+- **Extensions:** updates, more rights and pages for every account.
+- **Catalog:** eggs and extensions from the community, reviewed by people and signed.
+- **Migration:** move from Pterodactyl without changing the original installation.
+- **Privacy:** anonymous telemetry only if you agree, and never anything about what you host.
 
 ## Contributing
 
-The project is just getting started, so ideas and feedback are as welcome as code.
+- **An idea, a question or a bug?** Open an issue in the repository it relates to.
+- **Code?** Open an issue first for anything larger than a fix. Outside contributions need the [contributor license agreement](https://github.com/Dimorpho/panel/blob/main/CLA.md).
+- **A vulnerability?** Do not open a public issue. Use **Report a vulnerability** in the **Security** tab of the repository.
 
-- **Have an idea or a question?** Open an issue in the repository it relates to.
-- **Want to write code?** Open an issue first, so the approach can be discussed before you spend time on it.
+## License
+
+[AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) for the three repositories. The extension SDK, which is provisional, is under the MIT license.
